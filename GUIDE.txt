@@ -1,0 +1,270 @@
+================================================================
+ GUIDE DE L'INTERVENANT -- PROJET NEXUS-REPAIR
+ Antiseche pour l'atelier "Decouverte de l'IA, Copilot Studio et RAG"
+ Public : eleves de seconde -- Duree totale visee : 1 heure
+================================================================
+
+----------------------------------------------------------------
+ MINUTAGE GLOBAL CONSEILLE (60 MINUTES)
+----------------------------------------------------------------
+ 00:00 - 00:05   Accueil, boot, briefing de mission           (5 min)
+ 00:05 - 00:12   NIVEAU 1 - Chatbot vs IA / LLM                (7 min)
+ 00:12 - 00:20   NIVEAU 2 - Intentions Copilot Studio          (8 min)
+ 00:20 - 00:28   NIVEAU 3 - Entites Copilot Studio             (8 min)
+ 00:28 - 00:36   NIVEAU 4 - Hallucinations de l'IA             (8 min)
+ 00:36 - 00:46   NIVEAU 5 - Prompt Engineering (System Prompt) (10 min)
+ 00:46 - 00:56   NIVEAU 6 - RAG                                (10 min)
+ 00:56 - 01:00   Victoire + debrief + questions des eleves      (4 min)
+
+ NOTE IMPORTANTE : si une equipe choisit la mauvaise lettre, elle est
+ envoyee en "zone de quarantaine" (glitch + ecran qui devient rouge en
+ stroboscope). CE N'EST PAS UN BUG, c'est volontaire (voir section
+ dediee en bas de ce guide). Prevoyez 1 a 2 minutes de plus a chaque
+ fois qu'un groupe y tombe.
+----------------------------------------------------------------
+
+LE FIL ROUGE DE TOUT L'ATELIER (a rappeler a plusieurs reprises) :
+  - COPILOT STUDIO = "L'USINE" qui CONCOIT le chatbot (a quoi il
+    reagit, ce qu'il extrait dans une phrase, comment il parle).
+  - LE RAG = "LE RESERVOIR" de donnees externes fiables que cette
+    usine va consulter pour repondre avec des faits VRAIS et A JOUR.
+  Sans Copilot Studio, pas de chatbot fonctionnel. Sans RAG, le
+  chatbot reste expose aux hallucinations. Les deux sont complementaires.
+
+
+================================================================
+ NIVEAU 1 -- LES BASES DU CHATBOT ET DE L'IA
+================================================================
+
+--- SOLUTION EXACTE ---
+ Reponse attendue  : lettre B  ("En analysant le langage humain pour
+                      faire correspondre la demande a un scenario ou
+                      un modele (LLM)")
+ Mauvaises lettres (-> quarantaine) : A, C
+
+--- SCRIPT ORAL VULGARISE ---
+ "Avant de toucher a Copilot Studio, il faut comprendre ce qui a
+ vraiment change avec l'IA. Un chatbot a l'ancienne propose des
+ BOUTONS et des menus figes : si on sort du chemin prevu, il est
+ perdu. Une IA moderne repose sur un LLM (Large Language Model), un
+ modele entraine sur d'enormes quantites de texte, capable de
+ COMPRENDRE le sens d'une phrase ecrite librement -- meme mal
+ formulee -- et de la relier a la bonne action. NEXUS, avant sa
+ panne, fonctionnait ainsi : il analysait le langage humain pour
+ faire correspondre une demande a un scenario, plutot que de deviner
+ ou de lire dans les pensees."
+
+--- TIMING CONSEILLE (7 min) ---
+ - Explication du concept (chatbot a boutons vs LLM) : environ 4 min
+ - Resolution de l'enigme par les eleves            : environ 3 min
+
+
+================================================================
+ NIVEAU 2 -- COPILOT STUDIO : LES INTENTIONS
+================================================================
+
+--- SOLUTION EXACTE ---
+ Reponse attendue  : lettre B  ("Reinitialisation de mot de passe oublie")
+ Mauvaises lettres (-> quarantaine) : A, C, D
+
+--- SCRIPT ORAL VULGARISE ---
+ "Imaginez un standard telephonique au lycee. Quelqu'un appelle et dit
+ 'j'ai perdu mon mot de passe'. Le standardiste ne va pas vous parler
+ de la cantine ou vous lire la meteo : il comprend tout de suite CE QUE
+ VOUS VOULEZ, et vous transfere directement au bon service. C'est
+ exactement le role d'une INTENTION dans Copilot Studio : l'IA doit
+ deviner l'objectif cache derriere une phrase, meme formulee de 100
+ facons differentes ('j'ai oublie mon mot de passe', 'je suis bloque
+ pour me connecter', 'comment je recupere l'acces a mon compte'...).
+ Le DECLENCHEUR (trigger), c'est la liste d'exemples qu'on donne a
+ l'IA pour qu'elle apprenne a reconnaitre cette intention a chaque
+ fois, peu importe la formulation exacte. On est bien dans l'USINE
+ Copilot Studio : on configure CE A QUOI le chatbot va reagir."
+
+--- TIMING CONSEILLE (8 min) ---
+ - Explication du concept (Intention / Declencheur) : environ 5 min
+ - Resolution de l'enigme par les eleves            : environ 3 min
+
+
+================================================================
+ NIVEAU 3 -- COPILOT STUDIO : LES ENTITES
+================================================================
+
+--- SOLUTION EXACTE ---
+ Reponse attendue  : lettre B  ("L'entite de type 'Date/Heure'
+                      (mardi 23 juin)")
+ Mauvaises lettres (-> quarantaine) : A, C
+
+--- SCRIPT ORAL VULGARISE ---
+ "L'intention dit DE QUOI on parle. Mais il manque souvent des
+ details precis pour agir concretement : c'est le role des ENTITES.
+ Une entite, c'est une information PRECISE que Copilot Studio va
+ extraire dans la phrase : une date, un nom, un numero de salle, une
+ heure... Quand l'eleve demande de reserver la salle informatique
+ 'pour le mardi 23 juin', Copilot Studio doit reconnaitre cette
+ portion de phrase comme une entite de type Date/Heure, pour pouvoir
+ ensuite programmer automatiquement l'evenement dans un calendrier.
+ Resume simple : INTENTION = le sujet general (reserver une salle).
+ ENTITE = le detail exact a recuperer (quelle date, quelle heure).
+ On reste toujours dans l'USINE Copilot Studio, pas encore dans une
+ base de donnees externe."
+
+--- TIMING CONSEILLE (8 min) ---
+ - Explication du concept (Intention vs Entite, piege classique) :
+   environ 5 min
+ - Resolution de l'enigme par les eleves : environ 3 min
+
+
+================================================================
+ NIVEAU 4 -- LE PROBLEME DES HALLUCINATIONS
+================================================================
+
+--- SOLUTION EXACTE ---
+ Reponse attendue  : lettre A  ("ACTIVER_FILTRE_VERITE")
+ Mauvaises lettres (-> quarantaine) : B, C, D
+
+--- SCRIPT ORAL VULGARISE ---
+ "Une IA generative, c'est un peu comme un eleve hyper bavard qui n'a
+ jamais le droit de dire 'je ne sais pas' a l'oral. Si vous lui posez
+ une question dont elle ne connait pas la reponse, elle va INVENTER
+ quelque chose qui sonne vrai, avec exactement le meme aplomb que si
+ elle connaissait reellement la reponse. Ca s'appelle une
+ HALLUCINATION : l'IA affirme un fait totalement faux, avec une
+ confiance absolue, sans aucun signal d'alerte dans le ton du message.
+ C'est pour ca qu'on ne doit JAMAIS faire une confiance aveugle a une
+ IA sur des faits precis (dates, chiffres, noms propres) sans verifier
+ la source derriere. Le 'filtre de verite' qu'on active dans ce niveau,
+ c'est une image pour designer les techniques qui forcent une IA a
+ rester factuelle plutot que creative. Ce niveau pose le probleme que
+ les niveaux 5 et 6 vont commencer a resoudre."
+
+--- TIMING CONSEILLE (8 min) ---
+ - Explication du concept (hallucination) : environ 5 min
+ - Resolution de l'enigme par les eleves  : environ 3 min
+
+
+================================================================
+ NIVEAU 5 -- LE PROMPT ENGINEERING (SYSTEM PROMPT)
+================================================================
+
+--- SOLUTION EXACTE ---
+ Reponse attendue  : lettre B  ("Agis en tant qu'assistant de
+                      securite informatique, sois strict,
+                      professionnel et utilise un ton protocolaire")
+ Mauvaises lettres (-> quarantaine) : A, C
+
+--- SCRIPT ORAL VULGARISE ---
+ "Une premiere facon de limiter les derives d'une IA, c'est de bien la
+ CADRER avant meme de lui poser une question : c'est le PROMPT
+ ENGINEERING, et plus precisement le SYSTEM PROMPT (consigne systeme).
+ C'est une instruction donnee a l'IA en amont de la conversation, qui
+ definit son role, son ton, ses limites : 'Tu es un assistant de
+ securite informatique, professionnel, qui respecte un protocole
+ strict'. Sans cette consigne, NEXUS part dans tous les sens (il
+ parle en langage SMS !). ATTENTION, point cle : le prompt engineering
+ ne donne PAS de nouvelles connaissances a l'IA, il cadre seulement
+ SON COMPORTEMENT. Pour les FAITS fiables, il faudra le RAG, au
+ niveau suivant -- ne melangez pas les deux devant les eleves."
+
+--- TIMING CONSEILLE (10 min) ---
+ - Explication du concept (System Prompt, comportement vs connaissance) :
+   environ 6 min
+ - Resolution de l'enigme par les eleves : environ 4 min
+
+
+================================================================
+ NIVEAU 6 -- LE RAG (RETRIEVAL-AUGMENTED GENERATION)
+================================================================
+
+--- SOLUTION EXACTE ---
+ Reponse attendue  : lettre C  ("SECU_RAG_2026")
+ Mauvaises lettres (-> quarantaine) :
+   A = valeur du Doc 1 (1234)
+   B = valeur du Doc 2 (1992)
+   D = piege a un chiffre pres (SECU_RAG_2025 au lieu de 2026)
+
+--- SCRIPT ORAL VULGARISE ---
+ "Le RAG, c'est LA solution au probleme d'hallucination du niveau 4.
+ Imaginez un eleve qui passe un examen a livre ouvert : au lieu
+ d'inventer une reponse de memoire, il a le droit d'aller chercher
+ l'information exacte dans son livre de cours AVANT de repondre.
+   - RETRIEVE  (chercher)  : l'IA va chercher le bon passage dans le
+     livre -- ici, la base documentaire du lycee.
+   - AUGMENTED (enrichir)  : elle enrichit sa reponse avec ce passage
+     exact, au lieu de se fier a sa seule memoire.
+   - GENERATION (generer)  : elle redige une reponse finale basee sur
+     des faits verifies et a jour.
+ C'est exactement ce que NEXUS fait ici : au lieu d'inventer la cle du
+ serveur Alpha, il va la chercher dans une base de donnees fiable.
+ Insistez sur le piege de l'option D : en RAG, un seul chiffre
+ different change tout -- la precision de la recherche est cruciale,
+ sinon on recupere une information fausse avec la meme confiance.
+ POUR CONCLURE L'ATELIER, faites le lien : Copilot Studio (niveaux 2,
+ 3 et 5) est l'USINE qui construit et cadre le chatbot ; le RAG (ce
+ niveau) est le RESERVOIR de donnees fiables que cette usine consulte
+ pour ne plus halluciner. Les deux sont indispensables et
+ complementaires."
+
+--- TIMING CONSEILLE (10 min) ---
+ - Explication du concept (Retrieve / Augment / Generation) : environ
+   7 min (c'est le concept le plus dense de l'atelier, ne pas hesiter
+   a prendre le temps necessaire, quitte a raccourcir le debrief final)
+ - Resolution de l'enigme par les eleves : environ 3 min
+
+
+================================================================
+ DEBRIEF FINAL (apres l'ecran de victoire) -- 4 min
+================================================================
+ Reprendre a voix haute le bilan affiche a l'ecran et la phrase-cle :
+ "Copilot Studio = l'usine qui construit le chatbot. Le RAG = le
+ reservoir de donnees fiables qu'il consulte." Demander aux eleves de
+ reformuler cette phrase avec leurs propres mots pour verifier la
+ comprehension avant de clore l'atelier.
+
+
+================================================================
+ ZONE DE QUARANTAINE -- CE QU'IL FAUT SAVOIR
+================================================================
+ Declenchement : a chaque fois qu'une equipe choisit une lettre VALIDE
+ mais FAUSSE (pas une simple faute de frappe hors A-D), elle est
+ envoyee en quarantaine (effet glitch + flash rouge stroboscopique).
+ C'EST VOULU, PAS UN BUG -- c'est le "malus" pedagogique du jeu.
+
+ Question de secours (IDENTIQUE a chaque passage, quel que soit le
+ niveau d'origine -- il y a desormais 6 niveaux d'ou elle peut etre
+ declenchee) :
+   "Pour nettoyer un systeme infecte par une IA devenue folle, faut-il :
+     A) Demander tres gentiment a l'IA de se calmer
+     B) Couper le courant de tout le lycee
+     C) Entrer la cle de reinitialisation officielle du systeme"
+
+ >>> SOLUTION EXACTE DE LA QUARANTAINE : lettre C <<<
+
+ En cas de nouvel echec sur cette question de secours, NEXUS enchaine
+ des piques humoristiques (4 messages differents qui tournent l'un
+ apres l'autre) mais ne bloque JAMAIS definitivement le jeu : les
+ eleves peuvent retenter autant de fois que necessaire, aucune saisie
+ ne fait planter le script. Une fois la bonne reponse trouvee, ils
+ retournent automatiquement a l'enigme principale du niveau ou ils
+ s'etaient trompes, avec tout le contexte reaffiche (rien n'est perdu,
+ ils n'ont pas besoin de s'en souvenir par coeur).
+
+
+================================================================
+ RAPPELS PRATIQUES
+================================================================
+ - Le jeu ne plante jamais : toute saisie hors A/B/C/D est juste
+   signalee par un message d'erreur, sans consequence ni quarantaine.
+ - Les lettres sont acceptees en majuscule ou en minuscule.
+ - winsound (les bips) necessite Windows. Sans haut-parleur ou sur une
+   machine sans peripherique audio, le jeu continue normalement : le
+   son est juste ignore en silence, aucune erreur ne s'affiche.
+ - Chaque niveau reussi joue desormais une melodie de succes un peu
+   plus longue/complexe que le precedent (theme sonore evolutif) :
+   c'est normal, ce n'est pas un bug, c'est la progression.
+ - Lancement du jeu : ouvrir un terminal dans le dossier du projet puis
+   taper "python nexus_repair.py"
+ - Pour reafficher ce guide directement depuis le script (sans lancer
+   le jeu), taper "python nexus_repair.py --guide"
+ - Pour rejouer avec un autre groupe, relancer simplement la commande.
+================================================================
